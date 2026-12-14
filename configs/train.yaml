@@ -1,0 +1,36 @@
+# Stage 2: pretraining config for the ~30M model.
+run_name: bilingual-30m-v1
+data_config: configs/data.yaml        # provides paths.bin, paths.tokenizer, target_mix
+out_dir: runs
+
+model:                                # vocab_size is read from the tokenizer automatically
+  dim: 384
+  n_layers: 12
+  n_heads: 6
+  hidden_dim: 1024
+  max_seq_len: 512
+  norm_eps: 1.0e-5
+
+train:
+  max_tokens: 1500000000              # total tokens to train on (~1.5 epochs of the data; lower it to finish sooner)
+  tokens_per_step: 262144             # batch size in tokens (= 512 sequences of 512)
+  micro_batch: 16                     # sequences per forward pass; auto-halves if the GPU runs out of memory
+  lr: 1.0e-3
+  min_lr: 1.0e-4
+  warmup_steps: 300
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+  dtype: bfloat16                     # RTX 40-series supports bf16; use float32 on CPU
+  compile: false                      # torch.compile needs Triton (works on Linux; skip on Windows)
+  seed: 1337
+  eval_interval: 250                  # steps between validation + checkpoint + samples
+  eval_batches: 40                    # batches of 16 sequences per domain
+  log_interval: 10
+
+sample_prompts:                       # generated at every eval so you can watch it learn
+  - "Once upon a time"
+  - "भारत एक"
+  - "yaar mujhe"
+  - "def fibonacci(n):\n"
+  - "<|user|>नमस्ते, आप कैसे हैं?<|end|><|assistant|>"

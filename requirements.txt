@@ -1,0 +1,8 @@
+datasets>=2.19
+tokenizers>=0.19
+transformers>=4.40
+numpy
+pyyaml
+tqdm
+# PyTorch is needed from stage 2 (training). Install it from https://pytorch.org
+# using the command that matches the CUDA version on the training laptop.

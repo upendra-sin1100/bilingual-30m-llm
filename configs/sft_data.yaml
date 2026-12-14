@@ -1,0 +1,30 @@
+# Stage 3 data: chat/instruction examples in English, Hindi, Hinglish + Python.
+# Dataset names/columns were not downloadable from my sandbox. Run `python scripts/07_prepare_sft.py --peek`
+# first: it prints each dataset's columns + one example so you can spot problems before the big run.
+seed: 42
+data_config: configs/data.yaml        # for the tokenizer path
+max_len: 512                          # tokens per example (model context)
+out_dir: data/sft
+val_fraction: 0.01
+min_answer_chars: 3
+max_answer_chars: 2500                # tiny model: long answers are mostly noise
+lang_caps: {en: 30000, hi: 30000, hinglish: 20000, code: 15000}   # after tagging and balancing
+adult_filter: true
+
+sources:
+  # ---- multi-turn chat in English / Hindi / Hinglish (Apache-2.0)
+  - {name: samvaad, hf: {path: sarvamai/samvaad-hi-v1, split: train}, max_examples: 45000, max_turns: 2}
+  # ---- short everyday English conversations
+  - {name: everyday_en, dedupe_pair: true, hf: {path: HuggingFaceTB/everyday-conversations-llama3.1-2k, split: train_sft}, max_examples: 3000, max_turns: 2}
+  # ---- English instructions (check the license before publishing the model)
+  - {name: alpaca_en, hf: {path: yahma/alpaca-cleaned, split: train}, max_examples: 15000, max_answer_chars: 800}
+  # ---- Hindi instructions
+  - {name: hindi_hq, hf: {path: fhai50032/Hindi-Instruct-HQ, split: train}, max_examples: 20000}
+  # ---- Hinglish
+  - {name: hinglish_dolly, hf: {path: aaditya/databricks-dolly-15k-Hinglish-Codemix, split: train}, max_examples: 12000}
+  - {name: hinglish_self_instruct, hf: {path: smangrul/hinglish_self_instruct_v0, split: train}, max_examples: 1500}
+  # ---- Python (answer is wrapped in a ```python block and must parse with ast)
+  - {name: python_code, hf: {path: iamtarun/python_code_instructions_18k_alpaca, split: train}, max_examples: 15000,
+     force_lang: code, wrap_code: true, python_syntax: true, max_answer_chars: 1500}
+  # ---- your own seed data from scripts/07b_make_seed_data.py (oversampled x3)
+  - {name: seed, local: data/sft_seed/*.jsonl, repeat: 3, keep_all: true}

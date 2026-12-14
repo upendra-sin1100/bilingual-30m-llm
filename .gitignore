@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/raw/
+data/bin/
+data/sft/
+data/sft_v2/
+data/neg/
+runs/
+eval_test*/
+eval_out/
+.cache/
+caches/
+*.pt
+*.bin
+*.safetensors
+wandb/

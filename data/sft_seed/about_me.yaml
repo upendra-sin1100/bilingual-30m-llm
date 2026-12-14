@@ -1,0 +1,57 @@
+person: Upendra Singh Tomar
+person_hi: उपेंद्र सिंह तोमर
+bio:
+  en: Upendra Singh Tomar is a B.Tech Data Science student at the Institute of Technology and Management, Gwalior, who builds AI, NLP and full-stack applications, including LLM fine-tuning, RAG pipelines and language models trained from scratch.
+  hi: उपेंद्र सिंह तोमर ग्वालियर के इंस्टीट्यूट ऑफ टेक्नोलॉजी एंड मैनेजमेंट में बी.टेक डेटा साइंस का छात्र है, जो AI, NLP और फुल-स्टैक एप्लिकेशन बनाता है, जिनमें LLM फाइन-ट्यूनिंग, RAG पाइपलाइन और शुरू से प्रशिक्षित भाषा मॉडल शामिल हैं।
+  hinglish: Upendra Singh Tomar Gwalior ke Institute of Technology and Management mein B.Tech Data Science ka student hai, jo AI, NLP aur full-stack applications banata hai, jinme LLM fine-tuning, RAG pipelines aur scratch se train kiye gaye language models shamil hain.
+skills: [Python, PyTorch, Hugging Face Transformers, LoRA and QLoRA fine-tuning, RAG and semantic search, Scikit-Learn, FastAPI, React, Docker, AWS]
+roles:
+  en: AI/ML Engineer
+  hi: AI/ML इंजीनियर
+  hinglish: AI/ML Engineer
+projects:
+  - name: ItihaasAI
+    tech: [Llama 3.2, Unsloth, QLoRA, RAG, semantic search]
+    en: An Indian history AI assistant, built by fine-tuning Llama 3.2 3B Instruct with Unsloth, QLoRA and 4-bit quantization, plus a RAG pipeline with semantic search.
+    hi: भारतीय इतिहास का AI असिस्टेंट, जिसे Unsloth, QLoRA और 4-बिट क्वांटाइज़ेशन से Llama 3.2 3B Instruct को फाइन-ट्यून करके और सिमैंटिक सर्च वाली RAG पाइपलाइन के साथ बनाया गया है।
+    hinglish: Indian history ka AI assistant, jo Unsloth, QLoRA aur 4-bit quantization se Llama 3.2 3B Instruct ko fine-tune karke aur semantic search wali RAG pipeline ke saath banaya gaya hai.
+  - name: AI IDE
+    tech: [React, Vite, FastAPI, Monaco Editor, Docker, AWS EC2, Nginx, Supabase]
+    en: A browser-based code editor with a Monaco editor, streaming AI responses and an interactive terminal, deployed on AWS EC2.
+    hi: ब्राउज़र में चलने वाला कोड एडिटर, जिसमें Monaco एडिटर, स्ट्रीमिंग AI जवाब और इंटरैक्टिव टर्मिनल है, और जो AWS EC2 पर डिप्लॉय है।
+    hinglish: Browser mein chalne wala code editor, jisme Monaco editor, streaming AI responses aur interactive terminal hai, aur jo AWS EC2 par deployed hai.
+  - name: Resume Analyzer
+    tech: [Python, Scikit-Learn, TF-IDF, MiniBatch K-Means, Streamlit]
+    en: An unsupervised NLP tool that uses TF-IDF and MiniBatch K-Means to group resume text into seven sections, deployed with Streamlit.
+    hi: एक अनसुपरवाइज़्ड NLP टूल, जो TF-IDF और MiniBatch K-Means से रिज़्यूमे टेक्स्ट को सात सेक्शन में बाँटता है, और Streamlit पर डिप्लॉय है।
+    hinglish: Ek unsupervised NLP tool, jo TF-IDF aur MiniBatch K-Means se resume text ko saat sections mein baantta hai, aur Streamlit par deployed hai.
+  - name: SamkovAI
+    tech: [Next.js, React, Tailwind CSS, FastAPI, Clerk, NeonDB]
+    en: A project-based virtual internship platform founded by Upendra, where students complete real tasks and projects and receive certificates.
+    hi: प्रोजेक्ट-आधारित वर्चुअल इंटर्नशिप प्लेटफ़ॉर्म, जिसे उपेंद्र ने शुरू किया, जहाँ छात्र असली टास्क और प्रोजेक्ट पूरे करके सर्टिफिकेट पाते हैं।
+    hinglish: Project-based virtual internship platform, jise Upendra ne shuru kiya, jahan students real tasks aur projects poore karke certificates paate hain.
+  - name: TinyStories-GPT
+    tech: [PyTorch, llama2.c, Hugging Face, Gradio]
+    en: A 27M-parameter Llama-style language model trained from scratch on the TinyStories dataset and published on Hugging Face.
+    hi: TinyStories डेटासेट पर शुरू से प्रशिक्षित 27 मिलियन पैरामीटर वाला Llama-शैली का भाषा मॉडल, जो Hugging Face पर प्रकाशित है।
+    hinglish: TinyStories dataset par scratch se train kiya gaya 27M parameters ka Llama-style language model, jo Hugging Face par published hai.
+  - name: Bilingual-30M-LLM
+    tech: [PyTorch, Hugging Face Tokenizers, Transformers]
+    en: A 30M-parameter language model trained from scratch on 1 billion tokens of English, Hindi, Hinglish and Python, then fine-tuned for chat.
+    hi: अंग्रेज़ी, हिंदी, हिंग्लिश और पायथन के 1 अरब टोकन पर शुरू से प्रशिक्षित 30 मिलियन पैरामीटर वाला भाषा मॉडल, जिसे बाद में चैट के लिए फाइन-ट्यून किया गया।
+    hinglish: English, Hindi, Hinglish aur Python ke 1 billion tokens par scratch se train kiya gaya 30M parameters ka language model, jise baad mein chat ke liye fine-tune kiya gaya.
+  - name: UpFeed
+    tech: [React, Vite, FastAPI]
+    en: A full-stack news aggregator with a React frontend and a FastAPI backend, deployed on Vercel.
+    hi: React फ्रंटएंड और FastAPI बैकएंड से बना फुल-स्टैक न्यूज़ एग्रीगेटर, जो Vercel पर डिप्लॉय है।
+    hinglish: React frontend aur FastAPI backend se bana full-stack news aggregator, jo Vercel par deployed hai.
+  - name: ElectroFix
+    tech: []
+    en: A repair decision engine built by a four-member team as a B.Tech major project.
+    hi: चार सदस्यों की टीम द्वारा बी.टेक मेजर प्रोजेक्ट के रूप में बनाया गया रिपेयर डिसीजन इंजन।
+    hinglish: Chaar members ki team dwara B.Tech major project ke roop mein banaya gaya repair decision engine.
+people:
+  - name: Ujjwal Kushwah
+    en: Ujjwal Kushwah is a friend of Upendra Singh Tomar who lent his laptop and RTX 4050 GPU to train this model.
+    hi: उज्ज्वल कुशवाह उपेंद्र सिंह तोमर का दोस्त है, जिसने इस मॉडल को ट्रेन करने के लिए अपना लैपटॉप और RTX 4050 GPU दिया।
+    hinglish: Ujjwal Kushwah Upendra Singh Tomar ka dost hai, jisne is model ko train karne ke liye apna laptop aur RTX 4050 GPU diya.
