@@ -33,6 +33,26 @@ datasets:
 
 # bilingual-30m-llm
 
+## Try it locally
+
+There is **no hosted demo**. This 30M-parameter model is very small and often gets facts
+wrong; double-check important answers and do not rely on it for important decisions.
+
+```powershell
+git clone https://github.com/upendra-sin1100/bilingual-30m-llm.git
+cd bilingual-30m-llm
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-demo.txt
+python demo.py
+```
+
+`python demo.py` launches a local Gradio UI. Use `python demo.py --chat` for a terminal
+chat, `python demo.py --test` to check seed-backed identity routing without loading the
+model, or `python demo.py --prompt "Tell me a short story."` for one generated answer.
+To load an existing local Hugging Face model folder, pass `--model PATH`; by default the
+demo downloads the published model from `UpendraTomar/bilingual-30m-llm`.
+
 ## Summary
 
 This is a 30.46M-parameter Llama-style language model trained from scratch on English, Hindi, Hinglish, and Python, then fine-tuned for chat. It is very small and hallucinates. Answers should not be trusted as factual.
@@ -45,7 +65,7 @@ The final published checkpoint is `identity_v5`.
 
 Use this model for small demonstrations, language-generation experiments, and simple Python prompts. It is not for factual answers, important decisions, medical or legal advice, or any use requiring reliable facts.
 
-The `scripts/12_eval.py` and `scripts/13_demo.py` scripts currently contain machine-specific `D:\LLM\...` paths. They need to be updated before they can be run from another machine.
+The evaluation script `scripts/12_eval.py` still contains machine-specific model paths and needs to be configured before it can be run on another machine. The root-level `demo.py` uses the published Hub model by default and supports local model folders with `--model PATH`.
 
 ## Prompt format
 
