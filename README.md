@@ -227,22 +227,27 @@ def is_even(n):
 
 The first function is defined, but the implementation incorrectly returns `False` for `n == 0` and `True` for every other number.
 
-### Example failures
+## Results and known failures
 
-```
-Prompt: What is photosynthesis?
-Output: photosynthesis ek prakar ka process hai jo humein phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phir phphonna phir
-```
+**Honest summary:** this is a pipeline project, not a usable chatbot. At 30M parameters the model learns the *style* of English, Hindi, Hinglish and Python but not facts.
 
-```
-Prompt: Ghar ki safai kaise karein?
-Output: Aap apne ghar ke andar se ek jagah le ja sakte hain. Aapko apne ghar mein ek jagah le ja sakte hain, jaise ki ghar ka koi bhi hissa na ho. Aapko apne ghar ko ek jagah le ja sakte hain aur ghar ke andar se ek jagah le ja sakte hain. Aapko apne ghar ke andar se ek jagah le ja sakte hain. Aapko apne ghar ke andar se ek jagah le ja sakte hain. Aapko apne ghar ke andar se ek jagah le ja sakte hain.
-```
+| What I measured | Result |
+|---|---|
+| Python, 29 common single-function tasks (unit-tested, greedy) | 13/29 after SFT (0/29 before) |
+| Python, 10 unfamiliar tasks | much lower (1 of 10 in my first run) |
+| Replies that stop properly / repetition loops (50 chat prompts) | loops fell from 25/50 (first SFT) to 11/50 (final) |
+| Facts, arithmetic, open-ended Hindi/Hinglish | mostly wrong or invented |
 
-```
-Prompt: Paise bachane ke 3 tarike batao.
-Output: Kuch log apne khane ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko chodkar, pet ko
-```
+**Known failures** (all observed in my own tests):
+- Wrong facts and arithmetic, for example a made-up answer to "Who invented the telephone?".
+- Code that works only for common patterns; a palindrome function returned a string instead of True/False.
+- Memorized small-talk answers leak onto similar wording: the Hindi question "बिजली कैसे बनती है?" got "मैं ठीक हूँ, धन्यवाद! आप क्या चाहेंगे?".
+- Rephrasing breaks recipes: "Chai kaise banate hain?" works (memorized), "chai kaise banti hai" loops.
+- Hindi hallucinations, e.g. an invented "जल संरक्षण अस्पताल" (water conservation hospital).
+
+**What I'd do next:** fine-tune a small pretrained model on this data instead of training from scratch, and keep facts the model must get right in a lookup or retrieval layer (this repo's `demo.py` already does that for questions about the model and its author).
+
+Details and every number: [model card](https://huggingface.co/UpendraTomar/bilingual-30m-llm).
 
 ## Limitations
 
